@@ -8,7 +8,7 @@ function Header(){
 function StudentInfo()
 {
   return(
-    <div>
+    <div className="studentInfo">
       <h2>Welcome, {student.name}</h2>
       <p>Student ID: {student.id}</p>
       <h3>Completed Courses</h3>
@@ -20,7 +20,7 @@ function StudentInfo()
 function Rules()
 {
   return(
-    <div>
+    <div className="rules">
       <h2>Registration Rules</h2>
       <p>1. A course cannot be taken twice.</p>
       <p>2. All prerequisites must be completed.</p>
@@ -36,7 +36,9 @@ export default function RegistrationPage(){
       <Header/>
       <StudentInfo/>
       <Rules/>
-      <Link href="/registration/register">Start Registration</Link>
+      <Link className="startButton" href="/registration/register">
+        Start Registration
+      </Link>
     </main>
   )
 }

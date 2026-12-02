@@ -6,7 +6,7 @@ function CourseRow({code,name,credits,prereq,enrolled}: {code:string; name:strin
   return(
     <tr>
       <td>
-        <Link href={"/registration/courses/"+code.replace(" ","-")}>
+        <Link className="courseCode" href={"/registration/courses/"+code.replace(" ","-")}>
           {code}
         </Link>
       </td>
@@ -14,7 +14,9 @@ function CourseRow({code,name,credits,prereq,enrolled}: {code:string; name:strin
       <td>{credits}</td>
       <td>{prereq.length===0 ? "None" : prereq.join(", ")}</td>
       <td>{enrolled}/{MAX_SEATS}</td>
-      <td>{enrolled===MAX_SEATS ? "FULL" : MAX_SEATS-enrolled+" seats left"}</td>
+      <td className={enrolled===MAX_SEATS ? "full" : "available"}>
+        {enrolled===MAX_SEATS ? "FULL" : MAX_SEATS-enrolled+" seats left"}
+      </td>
     </tr>
   )
 }
@@ -23,8 +25,7 @@ export default function CoursesPage(){
   return (
     <main>
       <h1>Offered Courses</h1>
-
-      <table>
+      <table className="courseTable">
         <thead>
           <tr>
             <th>Course Code</th>
@@ -35,7 +36,6 @@ export default function CoursesPage(){
             <th>Status</th>
           </tr>
         </thead>
-
         <tbody>
           {initialCourses.map((c)=>(
             <CourseRow key={c.code} code={c.code} name={c.name} credits={c.credits} prereq={c.prereq} enrolled={c.enrolled}/>

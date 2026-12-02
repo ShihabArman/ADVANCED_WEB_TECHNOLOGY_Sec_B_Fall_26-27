@@ -2,6 +2,8 @@ import Link from "next/link";
 import {notFound} from "next/navigation";
 import {student, initialCourses, MAX_SEATS} from "../../data";
 
+export const instant = false;
+
 export default async function CourseDetails({params}: {params: Promise<{code:string}>})
 {
   const {code} = await params;
@@ -15,15 +17,26 @@ export default async function CourseDetails({params}: {params: Promise<{code:str
   return(
     <main>
       <h1>Course Details</h1>
-      <h2>{course.name}</h2>
-      <p>Course Code: {course.code}</p>
-      <p>Credits: {course.credits}</p>
-      <p>Prerequisite: {course.prereq.length===0 ? "None" : course.prereq.join(", ")}</p>
-      <p>Seats: {course.enrolled}/{MAX_SEATS}</p>
-      <p>{course.enrolled===MAX_SEATS ? "FULL" : MAX_SEATS-course.enrolled+" seats left"}</p>
-      <p>{missing ? "Not eligible: missing "+missing : "Eligible"}</p>
 
-      <Link href="/registration/courses">Back to Courses</Link>
+      <div className="courseDetails">
+        <h2>{course.name}</h2>
+        <p>Course Code: {course.code}</p>
+        <p>Credits: {course.credits}</p>
+        <p>Prerequisite: {course.prereq.length===0 ? "None" : course.prereq.join(", ")}</p>
+        <p>Seats: {course.enrolled}/{MAX_SEATS}</p>
+
+        <p className={course.enrolled===MAX_SEATS ? "full" : "available"}>
+          {course.enrolled===MAX_SEATS ? "FULL" : MAX_SEATS-course.enrolled+" seats left"}
+        </p>
+
+        <p className={missing ? "notEligible" : "eligible"}>
+          {missing ? "Not eligible: missing "+missing : "Eligible"}
+        </p>
+      </div>
+
+      <Link className="startButton" href="/registration/courses">
+        Back to Courses
+      </Link>
     </main>
   )
 }
