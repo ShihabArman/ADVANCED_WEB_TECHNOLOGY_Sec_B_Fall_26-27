@@ -18,9 +18,12 @@ This repository holds my work for the Advanced Web Technology course at AIUB. Ea
 │   │   └── product-management/     NestJS API for products and employees
 │   └── Practice/                   small JavaScript practice file and screenshots
 ├── Final/
-│   └── Lab Task 1/
-│       ├── code/registration/      Next.js pages for course registration
-│       └── screenshots/            screenshots of every page and rule
+│   ├── Lab Task 1/
+│   │   ├── code/registration/      Next.js pages for course registration
+│   │   └── screenshots/            screenshots of every page and rule
+│   └── Lab Task 3/
+│       ├── code/transport/         Next.js form for the transport pass
+│       └── screenshots/            screenshots of every check and bonus
 └── README.md
 ```
  
@@ -29,7 +32,8 @@ This repository holds my work for the Advanced Web Technology course at AIUB. Ea
 | Part | Project | Main tools | What it does |
 |---|---|---|---|
 | Mid Term | Product Management API | NestJS, TypeScript, PostgreSQL, TypeORM | Create, read, update, and delete products and employees |
-| Final | AIUB Course Registration System | Next.js, React, TypeScript, CSS | Let a student take and drop courses with rule checks |
+| Final (Lab Task 1) | AIUB Course Registration System | Next.js, React, TypeScript, CSS | Let a student take and drop courses with rule checks |
+| Final (Lab Task 3) | AIUB Transport Pass Application | Next.js, React, TypeScript, Tailwind CSS | Check a form live, show a pass card, and save the last application |
  
 ---
  
@@ -214,7 +218,90 @@ Screenshots are in `Final/Lab Task 1/screenshots/`:
  
 ---
  
+## Final — Lab Task 3: AIUB Transport Pass Application
+
+A web form where a student applies for a monthly AIUB transport pass. Each field is checked while the student types. When the form is correct, the app shows a pass card with the total fare.
+
+**Folder:** `Final/Lab Task 3/`
+
+### Technologies Used
+
+- Next.js (App Router)
+- React (`useState` and `useEffect`)
+- TypeScript
+- Tailwind CSS
+- Browser `localStorage`
+
+### Form Fields and Checks
+
+| Field | Rule |
+|---|---|
+| Full Name | Letters and spaces only, at least 3 characters |
+| Student ID | Must look like `23-53398-3` |
+| AIUB Email | Must end with `@student.aiub.edu` |
+| Mobile Number | Valid Bangladesh number: `01`, then `3` to `9`, then 8 more digits |
+| Route | One of Uttara, Mirpur, Dhanmondi, or Mohammadpur |
+| Pickup Slot | 1st, 2nd, or 3rd |
+| Months | Whole number from 1 to 6 |
+| Password | At least 8 characters, with one capital letter and one number |
+| Confirm Password | Must match the password |
+| Transport Rules | The box must be ticked |
+
+A field shows its message only after the student leaves it. A red border means an error. A green border means the field is correct. A line under the form counts the errors found.
+
+### Other Features
+
+- **Password strength meter:** a bar shows Weak, Medium, or Strong while the student types.
+- **Pass card:** after a correct submit, the app shows the name, ID, route, pickup slot, months, and the total fare. The fare is 1500 Tk for each month.
+- **Apply Again:** clears the form and removes the saved application.
+
+### Bonus Features
+
+- **Eye button:** show or hide the text in the password fields.
+- **Local storage:** the last application is saved in the browser. When the page opens again, the pass card shows right away.
+- **Safety:** the password and the confirm password are never saved.
+
+### Files
+
+| File | Purpose |
+|---|---|
+| `page.tsx` | Main page: form state, submit, saving, and the pass card switch |
+| `validate.ts` | All the checks and the form types |
+| `components/FormField.tsx` | One input with its label, error message, and eye button |
+| `components/StrengthMeter.tsx` | Password strength bar |
+| `components/PassCard.tsx` | Pass card with the total fare |
+
+### How to Run
+
+The `transport` folder is one page of a Next.js app. Tailwind CSS must be set up in that app. To try it:
+
+1. Create a Next.js app with TypeScript, Tailwind CSS, and the App Router.
+2. Copy `Final/Lab Task 3/code/transport/` into the `app/` folder of that app.
+3. Start the app and open `http://localhost:3000/transport`:
+
+```bash
+npm run dev
+```
+
+### Screenshots
+
+Screenshots are in `Final/Lab Task 3/screenshots/`:
+
+| File | What it shows |
+|---|---|
+| `ss01_fresh.png` | Empty form |
+| `ss02_id_error.png` | Student ID error |
+| `ss03_email.png` | Email check |
+| `ss04_strength_01.png` | Password strength meter |
+| `ss05_count.png` | Error count under the form |
+| `ss06_passcard.png` | Pass card after a correct submit |
+| `ss07_phone.png` | Form on a phone-size screen |
+| `ss08_code.png` | Code |
+| `ss04_strength_bonus_pass.png` | Bonus: eye button on the password |
+| `ss09_bonus_savedlocal.png` | Bonus: saved application in local storage |
+
+---
+
 ## Commit Style
  
 Commit messages follow the Conventional Commits style, such as `feat:`, `fix:`, `docs:`, and `style:`. The first line starts with a lowercase letter and ends with a period.
- 
