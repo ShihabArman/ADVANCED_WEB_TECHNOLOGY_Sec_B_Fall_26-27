@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
 import FormField from "./components/FormField";
@@ -12,6 +12,9 @@ import validate from "./validate";
 import type { FormValues, FormFaults } from "./validate";
 
 const TRANSIT_KEY = "AWT-26";
+const STORAGE_KEY = "awt-26-last-application";
+
+type SavedApplication = Omit<FormValues, "password" | "confirmPassword">;
 
 function TransportPage() {
   const [formValues, setFormValues] = useState<FormValues>({
@@ -30,6 +33,27 @@ function TransportPage() {
   const [formFaults, setFormFaults] = useState<FormFaults>({});
   const [touched, setTouched] = useState<FormFaults>({});
   const [submitted, setSubmitted] = useState(false);
+
+  // Load the last saved application when the page opens
+  useEffect(() => {
+    const savedData = localStorage.getItem(STORAGE_KEY);
+
+    if (savedData) {
+      try {
+        const savedApplication = JSON.parse(savedData) as SavedApplication;
+
+        setFormValues({
+          ...savedApplication,
+          password: "",
+          confirmPassword: ""
+        });
+
+        setSubmitted(true);
+      } catch {
+        localStorage.removeItem(STORAGE_KEY);
+      }
+    }
+  }, []);
 
   const currentFaults = validate(formValues);
 
@@ -80,6 +104,18 @@ function TransportPage() {
     });
 
     if (Object.keys(faults).length === 0) {
+      // Do not save password or confirm password
+      const { password, confirmPassword, ...savedApplication } = formValues;
+
+      try {
+        localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify(savedApplication)
+        );
+      } catch {
+        // The pass card can still be displayed if storage is unavailable
+      }
+
       setSubmitted(true);
     }
   };
@@ -101,6 +137,9 @@ function TransportPage() {
     setFormFaults({});
     setTouched({});
     setSubmitted(false);
+
+    // Remove the previous saved application
+    localStorage.removeItem(STORAGE_KEY);
   };
 
   let errorCount = 0;
@@ -307,7 +346,7 @@ function TransportPage() {
 
           <button
             type="submit"
-            className="w-half md bg-green-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+            className="w-half rounded-md bg-green-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
           >
             Submit Application
           </button>
